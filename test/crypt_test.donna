@@ -1,0 +1,83 @@
+import crypt
+import unittest/should
+import donna/string
+
+pub fn sha256_test() -> String:
+  case crypt.sha256("") == "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855":
+    True -> case crypt.sha256("abc") == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad":
+      True -> case crypt.sha256("hello") == "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824":
+        True -> should.pass()
+        False -> should.fail("SHA-256('hello') mismatch")
+      False -> should.fail("SHA-256('abc') mismatch")
+    False -> should.fail("SHA-256('') mismatch")
+
+pub fn sha224_test() -> String:
+  case crypt.sha224("") == "d14a028c2a3a2bc9476102bb288234c415a2b01f828ea62ac5b3e42f":
+    True -> case crypt.sha224("abc") == "23097d223405d8228642a477bda255b32aadbce4bda0b3f7e36c9da7":
+      True -> case crypt.sha224("hello") == "ea09ae9cc6768c50fcee903ed054556e5bfc8347907f12598aa24193":
+        True -> should.pass()
+        False -> should.fail("SHA-224('hello') mismatch")
+      False -> should.fail("SHA-224('abc') mismatch")
+    False -> should.fail("SHA-224('') mismatch")
+
+pub fn sha384_test() -> String:
+  case crypt.sha384("") == "38b060a751ac96384cd9327eb1b1e36a21fdb71114be07434c0cc7bf63f6e1da274edebfe76f65fbd51ad2f14898b95b":
+    True -> case crypt.sha384("abc") == "cb00753f45a35e8bb5a03d699ac65007272c32ab0eded1631a8b605a43ff5bed8086072ba1e7cc2358baeca134c825a7":
+      True -> case crypt.sha384("hello") == "59e1748777448c69de6b800d7a33bbfb9ff1b463e44354c3553bcdb9c666fa90125a3c79f90397bdf5f6a13de828684f":
+        True -> should.pass()
+        False -> should.fail("SHA-384('hello') mismatch")
+      False -> should.fail("SHA-384('abc') mismatch")
+    False -> should.fail("SHA-384('') mismatch")
+
+pub fn sha512_test() -> String:
+  case crypt.sha512("") == "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e":
+    True -> case crypt.sha512("abc") == "ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f":
+      True -> case crypt.sha512("hello") == "9b71d224bd62f3785d96d46ad3ea3d73319bfbc2890caadae2dff72519673ca72323c3d99ba5c11d7c7acc6e14b8c5da0c4663475c2e5c3adef46f73bcdec043":
+        True -> should.pass()
+        False -> should.fail("SHA-512('hello') mismatch")
+      False -> should.fail("SHA-512('abc') mismatch")
+    False -> should.fail("SHA-512('') mismatch")
+
+pub fn sha1_test() -> String:
+  case crypt.sha1("") == "da39a3ee5e6b4b0d3255bfef95601890afd80709":
+    True -> case crypt.sha1("abc") == "a9993e364706816aba3e25717850c26c9cd0d89d":
+      True -> case crypt.sha1("hello") == "aaf4c61ddcc5e8a2dabede0f3b482cd9aea9434d":
+        True -> should.pass()
+        False -> should.fail("SHA-1('hello') mismatch")
+      False -> should.fail("SHA-1('abc') mismatch")
+    False -> should.fail("SHA-1('') mismatch")
+
+pub fn md5_test() -> String:
+  case crypt.md5("") == "d41d8cd98f00b204e9800998ecf8427e":
+    True -> case crypt.md5("abc") == "900150983cd24fb0d6963f7d28e17f72":
+      True -> case crypt.md5("hello") == "5d41402abc4b2a76b9719d911017c592":
+        True -> should.pass()
+        False -> should.fail("MD5('hello') mismatch")
+      False -> should.fail("MD5('abc') mismatch")
+    False -> should.fail("MD5('') mismatch")
+
+pub fn salt_test() -> String:
+  let s1 = crypt.salt(16)
+  let s2 = crypt.salt(16)
+  case s1 == s2:
+    True -> should.fail("salt(16) returned same value twice")
+    False ->
+      case string.length(s1) == 32:
+        False -> should.fail("salt(16).length != 32, got " <> string.from_int(string.length(s1)))
+        True ->
+          let s3 = crypt.salt(32)
+          case string.length(s3) == 64:
+            True  -> should.pass()
+            False -> should.fail("salt(32).length != 64, got " <> string.from_int(string.length(s3)))
+
+pub fn argon2_test() -> String:
+  let encoded = crypt.argon2_hash("password123")
+  case string.length(encoded) == 0:
+    True -> should.fail("argon2_hash returned empty string")
+    False ->
+      case crypt.argon2_verify("password123", encoded):
+        False -> should.fail("argon2_verify failed for correct password")
+        True ->
+          case crypt.argon2_verify("wrongpass", encoded):
+            True  -> should.fail("argon2_verify passed for wrong password")
+            False -> should.pass()

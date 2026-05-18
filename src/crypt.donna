@@ -1,0 +1,95 @@
+//// Cryptographic hashing for Donna.
+////
+//// Backed by vendored C implementations of SHA-2, SHA-1, MD5, and Argon2i.
+////
+//// ```donna
+//// import crypt
+////
+//// pub fn main() -> Nil:
+//// let hash = crypt.sha256("hello")
+//// echo hash
+//// let encoded = crypt.argon2_hash("mypassword")
+//// echo encoded
+//// echo crypt.argon2_verify("mypassword", encoded)
+//// ```
+
+/// Hash the input with SHA-224. Returns 56 hex characters.
+@external("c", "donna_crypt_sha224")
+fn sha224_c(input: String) -> String
+
+pub fn sha224(s: String) -> String:
+  sha224_c(s)
+
+/// Hash the input with SHA-256. Returns 64 hex characters.
+@external("c", "donna_crypt_sha256")
+fn sha256_c(input: String) -> String
+
+pub fn sha256(s: String) -> String:
+  sha256_c(s)
+
+/// Hash the input with SHA-384. Returns 96 hex characters.
+@external("c", "donna_crypt_sha384")
+fn sha384_c(input: String) -> String
+
+pub fn sha384(s: String) -> String:
+  sha384_c(s)
+
+/// Hash the input with SHA-512. Returns 128 hex characters.
+@external("c", "donna_crypt_sha512")
+fn sha512_c(input: String) -> String
+
+pub fn sha512(s: String) -> String:
+  sha512_c(s)
+
+/// Hash the input with SHA-1. Returns 40 hex characters.
+///
+/// Note: SHA-1 is considered cryptographically broken for
+/// collision resistance. Use a SHA-2 variant when possible.
+@external("c", "donna_crypt_sha1")
+fn sha1_c(input: String) -> String
+
+pub fn sha1(s: String) -> String:
+  sha1_c(s)
+
+/// Hash the input with MD5. Returns 32 hex characters.
+///
+/// Note: MD5 is considered cryptographically broken for
+/// collision resistance. Use a SHA-2 variant when possible.
+@external("c", "donna_crypt_md5")
+fn md5_c(input: String) -> String
+
+pub fn md5(s: String) -> String:
+  md5_c(s)
+
+/// Hash a password with Argon2i. Returns a PHC-encoded string
+/// containing the salt, parameters, and hash.
+///
+/// The encoded string can be passed directly to `argon2_verify`.
+@external("c", "donna_crypt_argon2_hash")
+fn argon2_hash_c(password: String) -> String
+
+pub fn argon2_hash(password: String) -> String:
+  argon2_hash_c(password)
+
+/// Verify a password against a PHC-encoded Argon2i hash.
+///
+/// Returns `True` when the password matches the encoded hash.
+@external("c", "donna_crypt_argon2_verify")
+fn argon2_verify_c(password: String, encoded: String) -> Int
+
+pub fn argon2_verify(password: String, encoded: String) -> Bool:
+  case argon2_verify_c(password, encoded):
+    0 -> False
+    _ -> True
+
+/// Generate `n` cryptographically secure random bytes,
+/// returned as a hex-encoded string.
+///
+/// ```donna
+/// let s = crypt.salt(16)  // "a1b2c3d4e5f6..."
+/// ```
+@external("c", "donna_crypt_salt")
+fn salt_c(n: Int) -> String
+
+pub fn salt(n: Int) -> String:
+  salt_c(n)
