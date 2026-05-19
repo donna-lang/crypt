@@ -238,16 +238,57 @@ body.page-package-docs .ctor-doc p { margin: 0; }
 <h2>Overview</h2>
 <p><code>crypt</code> provides hash functions and password hashing with no external system dependencies — every algorithm is vendored in the <code>ffi/</code> directory.</p>
 <p>Supported algorithms:</p>
-<p>| Algorithm | Output | Use case |
-|-----------|--------|----------|
-| SHA-224   | 56 hex | Hash-based message authentication |
-| SHA-256   | 64 hex | General-purpose hashing, HMAC, signatures |
-| SHA-384   | 96 hex | Higher-security hashing |
-| SHA-512   | 128 hex | Maximum-security hashing |
-| SHA-1     | 40 hex | Legacy compatibility (avoid for new work) |
-| MD5       | 32 hex | Legacy checksums (avoid for security) |
-| Argon2i   | —     | Password hashing (PHC string format) |
-| Salt      | —     | Random hex string generator |</p>
+<table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Output</th>
+<th>Use case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SHA-224</td>
+<td>56 hex</td>
+<td>Hash-based message authentication</td>
+</tr>
+<tr>
+<td>SHA-256</td>
+<td>64 hex</td>
+<td>General-purpose hashing, HMAC, signatures</td>
+</tr>
+<tr>
+<td>SHA-384</td>
+<td>96 hex</td>
+<td>Higher-security hashing</td>
+</tr>
+<tr>
+<td>SHA-512</td>
+<td>128 hex</td>
+<td>Maximum-security hashing</td>
+</tr>
+<tr>
+<td>SHA-1</td>
+<td>40 hex</td>
+<td>Legacy compatibility (avoid for new work)</td>
+</tr>
+<tr>
+<td>MD5</td>
+<td>32 hex</td>
+<td>Legacy checksums (avoid for security)</td>
+</tr>
+<tr>
+<td>Argon2i</td>
+<td>—</td>
+<td>Password hashing (PHC string format)</td>
+</tr>
+<tr>
+<td>Salt</td>
+<td>—</td>
+<td>Random hex string generator</td>
+</tr>
+</tbody>
+</table>
 <h2>Installation</h2>
 <p>Add to your <code>donna.toml</code> as a dependency:</p>
 <pre><code class="language-toml">[dependencies]
@@ -289,17 +330,52 @@ pub fn main() -&gt; Nil:
 <h2>API</h2>
 <p>For API Reference visit the generated docs <a href="https://donna-lang.github.io/crypt/">here</a></p>
 <h2>Functions</h2>
-<p>| Function | Description |
-|----------|-------------|
-| <code>sha224(s)</code> | SHA-224 hash, returns 56 hex chars |
-| <code>sha256(s)</code> | SHA-256 hash, returns 64 hex chars |
-| <code>sha384(s)</code> | SHA-384 hash, returns 96 hex chars |
-| <code>sha512(s)</code> | SHA-512 hash, returns 128 hex chars |
-| <code>sha1(s)</code> | SHA-1 hash, returns 40 hex chars |
-| <code>md5(s)</code> | MD5 hash, returns 32 hex chars |
-| <code>argon2_hash(password)</code> | Argon2i password hash, returns PHC-encoded string |
-| <code>argon2_verify(password, encoded)</code> | Verify password against PHC-encoded hash |
-| <code>salt(n)</code> | Generate <code>n</code> random bytes as hex string |</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sha224(s)</code></td>
+<td>SHA-224 hash, returns 56 hex chars</td>
+</tr>
+<tr>
+<td><code>sha256(s)</code></td>
+<td>SHA-256 hash, returns 64 hex chars</td>
+</tr>
+<tr>
+<td><code>sha384(s)</code></td>
+<td>SHA-384 hash, returns 96 hex chars</td>
+</tr>
+<tr>
+<td><code>sha512(s)</code></td>
+<td>SHA-512 hash, returns 128 hex chars</td>
+</tr>
+<tr>
+<td><code>sha1(s)</code></td>
+<td>SHA-1 hash, returns 40 hex chars</td>
+</tr>
+<tr>
+<td><code>md5(s)</code></td>
+<td>MD5 hash, returns 32 hex chars</td>
+</tr>
+<tr>
+<td><code>argon2_hash(password)</code></td>
+<td>Argon2i password hash, returns PHC-encoded string</td>
+</tr>
+<tr>
+<td><code>argon2_verify(password, encoded)</code></td>
+<td>Verify password against PHC-encoded hash</td>
+</tr>
+<tr>
+<td><code>salt(n)</code></td>
+<td>Generate <code>n</code> random bytes as hex string</td>
+</tr>
+</tbody>
+</table>
 <h2>Licence</h2>
 <p>MIT</p>
 </div></main></div>
